@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Working E-Commerce Cart</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f5f5f5; }
+        header {
+            background: #3f51b5; color: white; padding: 15px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .cart-icon { cursor: pointer; font-size: 18px; }
+        .products { display: flex; gap: 20px; padding: 20px; justify-content: center; }
+        .product {
+            background: white; padding: 15px; border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.15); width: 200px; text-align: center;
+        }
+        .product img { width: 100%; border-radius: 8px; }
+        button {
+            background: #3f51b5; color: white; border: none;
+            padding: 10px; width: 100%; border-radius: 5px; cursor: pointer;
+        }
+        button:hover { background: #303f9f; }
+        /* Cart Box */
+        .cart-box {
+            position: fixed; top: 0; right: -400px; width: 300px; height: 100%;
+            background: white; box-shadow: -2px 0 10px rgba(0,0,0,0.2);
+            padding: 20px; transition: 0.4s;
+        }
+        .cart-box.active { right: 0; }
+        .cart-item { display: flex; justify-content: space-between; margin: 10px 0; }
+        .cart-footer { margin-top: 20px; font-weight: bold; }
+        .close-btn { cursor: pointer; color: red; float: right; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>My E-Shop</h2>
+    <div class="cart-icon" onclick="toggleCart()">🛒 Cart (<span id="cart-count">0</span>)</div>
+</header>
+
+<!-- Product Section -->
+<div class="products">
+    <div class="product">
+        <img src="https://via.placeholder.com/200" alt="P1">
+        <h3>Product 1</h3>
+        <p>₹500</p>
+        <button onclick="addToCart('Product 1', 500)">Add to Cart</button>
+    </div>
+    <div class="product">
+        <img src="https://via.placeholder.com/200" alt="P2">
+        <h3>Product 2</h3>
+        <p>₹700</p>
+        <button onclick="addToCart('Product 2', 700)">Add to Cart</button>
+    </div>
+    <div class="product">
+        <img src="https://via.placeholder.com/200" alt="P3">
+        <h3>Product 3</h3>
+        <p>₹999</p>
+        <button onclick="addToCart('Product 3', 999)">Add to Cart</button>
+    </div>
+</div>
+
+<!-- Cart Sidebar -->
+<div class="cart-box" id="cart">
+    <span class="close-btn" onclick="toggleCart()">✖ Close</span>
+    <h3>Your Cart</h3>
+    <div id="cart-items"></div>
+    <div class="cart-footer">Total: ₹<span id="cart-total">0</span></div>
+</div>
+
+<script>
+let cart = [];
+function addToCart(name, price) {
+    let item = cart.find(p => p.name === name);
+    if (item) { item.qty++; }
+    else { cart.push({ name, price, qty: 1 }); }
+    updateCart();
+}
+function updateCart() {
+    let cartItems = document.getElementById("cart-items");
+    let cartCount = document.getElementById("cart-count");
+    let cartTotal = document.getElementById("cart-total");
+    cartItems.innerHTML = "";
+    let total = 0, count = 0;
+    cart.forEach(item => {
+        total += item.price * item.qty;
+        count += item.qty;
+        cartItems.innerHTML += `
+            <div class="cart-item">
+                <span>${item.name} (x${item.qty})</span> 
+                <span>₹${item.price * item.qty}</span>
+            </div>`;
+    });
+    cartTotal.innerText = total;
+    cartCount.innerText = count;
+}
+function toggleCart() {
+    document.getElementById("cart").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>
